@@ -77,7 +77,7 @@ html,body{margin:0;height:100%;background:#1d1712;color:var(--paper);font-family
 .err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:50;background:#1d1712}
 @media(max-width:560px){.hm{display:none}.pad{bottom:80px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.intro{background:linear-gradient(rgba(28,18,10,.70),rgba(28,18,10,.86)),url(https://images.pexels.com/photos/31600270/pexels-photo-31600270.jpeg?auto=compress&cs=tinysrgb&w=1600) center/cover!important}</style>
+.intro{background:radial-gradient(ellipse at 50% 50%,rgba(28,18,10,.78),rgba(28,18,10,.3) 75%),url(../assets/foto/toko-buku.jpg) center/cover!important}</style>
 </head>
 <body>
 <canvas id="c" aria-label="Toko buku 3D. Geser untuk melihat sekeliling, klik buku untuk melihat detail."></canvas>
@@ -99,7 +99,7 @@ html,body{margin:0;height:100%;background:#1d1712;color:var(--paper);font-family
   <button class="r" data-k="r" aria-label="Kanan">▶</button>
 </div>
 
-<div class="intro" id="intro"><div class="ic">
+<div class="intro" id="intro"><span style="position:absolute;right:14px;bottom:14px;z-index:24;background:rgba(0,0,0,.45);color:#fff;border-radius:999px;padding:5px 11px;font:500 11px/1.3 Inter,sans-serif">Ilustrasi konsep</span><div class="ic">
   <h1>Selamat datang di Lembaran</h1>
   <p>Jalan-jalan di toko buku kami dari rumah. Geser untuk melihat sekeliling, pakai tombol panah untuk berjalan, dan klik buku mana pun untuk membaca sinopsisnya.</p>
   <div class="bar"><i id="bar"></i></div>
@@ -190,7 +190,7 @@ const FEAT = {
 const GEN_A = ['Catatan', 'Jejak', 'Cahaya', 'Rahasia', 'Kisah', 'Seribu', 'Pelajaran', 'Surat', 'Mimpi', 'Jalan', 'Rumah', 'Musim'];
 const GEN_B = ['Senja', 'Kota Tua', 'Pagi', 'Sahabat', 'Lautan', 'Hutan', 'Bintang', 'Desa', 'Hujan', 'Waktu', 'Kenangan', 'Harapan'];
 const AUTH = ['Ayu Lestari', 'Rudi Hartono', 'Sinta Maharani', 'Yoga Pratama', 'Laras Putri', 'Hendra Wijaya', 'Mira Sari', 'Taufik Hidayat'];
-const PAL = ['#8c2f39', '#2f5d62', '#c9893d', '#3b4a6b', '#6b3e5e', '#4f6b3a', '#a6522d', '#1f3b4d', '#d9b45a', '#7a2e2e', '#335c4a', '#5a3d6b', '#e0c9a6', '#284b63', '#9c6644'];
+const PAL = ['#6c312e', '#354539', '#333c46', '#c6af90', '#674430', '#b08344', '#76322f', '#38473a', '#323b45', '#c0aa8a', '#60402d', '#a2783d', '#6e2c2a', '#324234', '#252e38'];
 
 let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 const pick = (a) => a[Math.floor(rnd() * a.length)];
@@ -217,18 +217,10 @@ function canvasTex(w, h, draw, rep) {
   if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
   return t;
 }
-const floorTex = canvasTex(512, 512, (g, w, h) => {
-  for (let y = 0; y < 8; y++) for (let x = 0; x < 2; x++) {
-    const off = (y % 2) * 128; const l = 34 + rnd() * 10;
-    g.fillStyle = `hsl(28,42%,${l}%)`; g.fillRect(x * 256 + off - 256, y * 64, 256, 64); g.fillRect(x * 256 + off, y * 64, 256, 64);
-    g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; g.strokeRect(x * 256 + off, y * 64, 256, 64);
-    for (let i = 0; i < 6; i++) { g.strokeStyle = 'rgba(60,30,10,.12)'; g.beginPath(); const yy = y * 64 + rnd() * 64; g.moveTo(x * 256 + off, yy); g.bezierCurveTo(x * 256 + off + 80, yy + 6, x * 256 + off + 170, yy - 6, x * 256 + off + 256, yy); g.stroke(); }
-  }
-}, [6, 5]);
-const woodTex = canvasTex(256, 256, (g, w, h) => {
-  g.fillStyle = '#6b4428'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(${30 + rnd() * 30},${15 + rnd() * 15},5,.25)`; g.lineWidth = 1 + rnd() * 2; g.beginPath(); const y = rnd() * h; g.moveTo(0, y); g.bezierCurveTo(80, y + rnd() * 10 - 5, 170, y + rnd() * 10 - 5, w, y); g.stroke(); }
-}, [2, 1]);
+const _ld = new THREE.TextureLoader();
+function fotoTex(u, rep) { const t = _ld.load('../assets/foto/' + u); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(rep[0], rep[1]); } return t; }
+const floorTex = fotoTex('kayu.jpg', [5, 7]);
+const woodTex = fotoTex('kayu.jpg', [1.4, .5]);
 const wallTex = canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#e9dcc6'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 1800; i++) { g.fillStyle = `rgba(120,90,60,${rnd() * 0.05})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
@@ -265,7 +257,7 @@ function plainSpine(col, light) {
 }
 const isLight = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 165; };
 const pageMat = new THREE.MeshStandardMaterial({ color: '#efe6d2', roughness: .9 });
-const plainMats = PAL.map((c) => { const m = new THREE.MeshStandardMaterial({ color: c, roughness: .7 }); return { side: m, spine: new THREE.MeshStandardMaterial({ map: plainSpine(c, isLight(c)), roughness: .6 }) }; });
+const plainMats = PAL.map((c, i) => ({ side: new THREE.MeshStandardMaterial({ color: c, roughness: .8 }), spine: new THREE.MeshStandardMaterial({ map: fotoTex('buku' + (i + 1) + '.jpg'), roughness: .65 }) }));
 
 /* ---------- Room ---------- */
 const W = 20, D = 16, H = 4.2;
@@ -363,12 +355,14 @@ SHELVES.filter((s) => s.key === 'sains' || s.key === 'komik').forEach((s) => {
   poster.position.set(s.pos[0], 1.5, s.pos[1] - SD / 2 - .06); poster.rotation.y = Math.PI; scene.add(poster);
 });
 
+/* foto toko di dinding belakang kasir */
+[['toko-buku.jpg', -9.93, 4.4, Math.PI / 2], ['toko-buku.jpg', 9.93, 4.9, -Math.PI / 2]].forEach(([u, x, z, r]) => { const f = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 1.86), new THREE.MeshBasicMaterial({ map: fotoTex(u), toneMapped: false })); f.position.set(x, 2.35, z); f.rotation.y = r; scene.add(f); const b = new THREE.Mesh(new THREE.BoxGeometry(3.46, 2.02, .04), wainMat); b.position.set(x + Math.sign(x) * .02, 2.35, z); b.rotation.y = r; scene.add(b); });
 /* furniture: reading table, counter, plants, rug */
-const rug = new THREE.Mesh(new THREE.CircleGeometry(2.6, 48), new THREE.MeshStandardMaterial({ map: canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#7a2e2e'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d9b45a'; for (let r = 30; r < 128; r += 18) { g.lineWidth = 4; g.beginPath(); g.arc(128, 128, r, 0, Math.PI * 2); g.stroke(); } }), roughness: 1 }));
+const rug = new THREE.Mesh(new THREE.CircleGeometry(2.6, 64), new THREE.MeshStandardMaterial({ map: canvasTex(1024, 1024, (g, w, h) => { g.fillStyle = '#8d5a44'; g.fillRect(0, 0, w, h); for (let r = 6; r < 512; r += 6) { g.strokeStyle = `rgba(${r % 12 ? '60,30,20' : '235,205,170'},${.10 + rnd() * .16})`; g.lineWidth = 4; g.beginPath(); g.arc(512, 512, r, 0, 7); g.stroke(); } for (let i = 0; i < 26000; i++) { const v = rnd() < .5 ? '40,20,12' : '240,215,185'; g.fillStyle = `rgba(${v},${rnd() * .16})`; g.fillRect(rnd() * w, rnd() * h, 3, 1 + rnd() * 5); } g.strokeStyle = 'rgba(232,206,172,.55)'; g.lineWidth = 16; g.beginPath(); g.arc(512, 512, 455, 0, 7); g.stroke(); }), roughness: 1 }));
 rug.rotation.x = -Math.PI / 2; rug.position.set(0, .005, 3); scene.add(rug);
 const tableTop = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, .06, 40), wainMat); tableTop.position.set(0, .75, 3); scene.add(tableTop);
 const leg = new THREE.Mesh(new THREE.CylinderGeometry(.08, .12, .72, 16), lampMat); leg.position.set(0, .36, 3); scene.add(leg);
-for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .4; const ch = new THREE.Mesh(new THREE.BoxGeometry(.45, .45, .45), new THREE.MeshStandardMaterial({ color: '#c9893d', roughness: .8 })); ch.position.set(Math.cos(a) * 1.6, .23, 3 + Math.sin(a) * 1.6); scene.add(ch); }
+for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + .4, x = Math.cos(a) * 1.6, z = 3 + Math.sin(a) * 1.6; const k = new THREE.Mesh(new THREE.CylinderGeometry(.24, .2, .4, 32), wainMat); k.position.set(x, .2, z); scene.add(k); const b = new THREE.Mesh(new THREE.CylinderGeometry(.25, .25, .09, 32), new THREE.MeshStandardMaterial({ color: '#b08a5e', roughness: .95 })); b.position.set(x, .44, z); scene.add(b); }
 const stack = [['#2f5d62', .05], ['#c9893d', .04], ['#8c2f39', .06]]; let sy = .78;
 stack.forEach(([c, h], i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(.32, h, .24), new THREE.MeshStandardMaterial({ color: c })); m.position.set(.2, sy + h / 2, 3.1); m.rotation.y = i * .2; sy += h; scene.add(m); });
 const counter = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.05, .8), wainMat); counter.position.set(-6.8, .52, 5.4); scene.add(counter);
