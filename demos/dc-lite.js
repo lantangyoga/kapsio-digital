@@ -45,7 +45,9 @@ function start(){
   var sc=document.querySelector('script[type="text/x-dc"]');
   var Comp=new Function('DCLogic',sc.textContent+';return Component;')(DCLogic);
   var tpl=document.createElement('div');while(root.firstChild)tpl.appendChild(root.firstChild);
-  var st=document.createElement('style');st.textContent='html,body{margin:0;height:100%}x-dc{display:block}'+(tpl.innerHTML.toLowerCase().indexOf('onscroll=')>-1?'x-dc{height:100vh;overflow:hidden}':'');document.head.appendChild(st);
+  /* tinggi layar yang benar-benar terlihat (bilah alamat HP tidak ikut dihitung) */
+  var tinggi=function(){document.documentElement.style.setProperty('--vh',window.innerHeight/100+'px')};tinggi();window.addEventListener('resize',tinggi);
+  var st=document.createElement('style');st.textContent='html,body{margin:0;height:100%}x-dc{display:block}'+(tpl.innerHTML.toLowerCase().indexOf('onscroll=')>-1?'x-dc{height:calc(var(--vh,1vh)*100);overflow:hidden}':'');document.head.appendChild(st);
   var inst=new Comp();DCLogic.call(inst);
   inst._draw=function(){var ctx=inst.renderVals();var out=document.createElement('div');kids(tpl,ctx,out);sync(root,out);};
   inst.props=inst.props||{};

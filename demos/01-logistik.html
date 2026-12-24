@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Samudra Kargo Logistik</title>
-<script src="dc-lite.js"></script>
+<script src="dc-lite.js?v=2"></script>
 </head>
 <body>
 <x-dc>
@@ -30,22 +30,24 @@ body{margin:0}
 .bob{animation:bob 3.4s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
 .blink{animation:blink 1.4s infinite}
+:root{--k:1;--jalan:9}
+@media (max-aspect-ratio:4/5){:root{--k:1.9;--jalan:13}}
 </style>
 </helmet>
-<div onScroll="{{onS}}" style="height:100vh;overflow-y:auto;overflow-x:hidden;background:#0b1d33;color:#fff;font-family:Inter,sans-serif">
-<div style="height:600vh;position:relative"><div style="position:sticky;top:0;height:100vh;overflow:hidden">
+<div onScroll="{{onS}}" style="height:calc(var(--vh,1vh)*100);overflow-y:auto;overflow-x:hidden;background:#0b1d33;color:#fff;font-family:Inter,sans-serif">
+<div style="height:calc(var(--vh,1vh)*600);position:relative"><div style="position:sticky;top:0;height:calc(var(--vh,1vh)*100);overflow:hidden">
 <div style="position:absolute;left:0;top:0;height:4px;width:{{pct}}%;background:#ff7a2f;z-index:30"></div>
-<div style="position:absolute;left:50%;bottom:3vh;z-index:30;opacity:{{hint}};transition:opacity .4s;animation:bounce 1.6s infinite;font-size:13px;letter-spacing:2px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:4px;text-shadow:0 1px 8px rgba(0,0,0,.35)"><span>Scroll ke bawah</span><span aria-hidden="true">↓</span></div>
+<div style="position:absolute;left:50%;bottom:calc(var(--vh,1vh)*3);z-index:30;opacity:{{hint}};transition:opacity .4s;animation:bounce 1.6s infinite;font-size:13px;letter-spacing:2px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:4px;text-shadow:0 1px 8px rgba(0,0,0,.35)"><span>Scroll ke bawah</span><span aria-hidden="true">↓</span></div>
 <div style="position:absolute;inset:0;background:#8fbbe6"></div>
-<div style="position:absolute;left:0;bottom:0;width:300vw;height:100%;transform:translateX({{wx}}vw);will-change:transform">
-<div style="position:absolute;left:-8vw;top:0;bottom:0;width:86vw;background:url(../assets/foto/gudang.jpg) 50% 100%/cover;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)"></div>
-<div style="position:absolute;left:62vw;top:0;bottom:0;width:66vw;background:url(../assets/foto/tol.jpg) 60% 100%/cover;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)"></div>
-<div style="position:absolute;left:222vw;top:0;bottom:0;width:80vw;background:url(../assets/foto/laut.jpg) 80% 100%/cover;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 0%,#000 100%,transparent);mask-image:linear-gradient(90deg,transparent,#000 0%,#000 100%,transparent)"></div>
-<div style="position:absolute;left:138vw;top:0;bottom:0;width:100vw;background:url(../assets/foto/laut.jpg) 30% 100%/cover;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 1%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 1%,#000 86%,transparent)"></div>
-<div style="position:absolute;left:112vw;top:0;bottom:0;width:52vw;background:url(../assets/foto/pelabuhan.jpg) 25% 100%/cover;z-index:2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 76%,transparent)"></div>
-<img src="../assets/foto/kapal.webp" alt="" style="position:absolute;left:{{sx}}vw;bottom:13vh;width:118vmin;height:auto;z-index:3;-webkit-mask-image:linear-gradient(to top,transparent 9%,#000 15%);mask-image:linear-gradient(to top,transparent 9%,#000 15%)" class="bob">
-<div style="position:absolute;left:{{cxw}}vw;bottom:calc({{cyh}}vh + {{cym}}vmin);width:{{cw}}vmin;z-index:6;opacity:{{cop}}"><img src="../assets/foto/kontainer.webp" alt="" style="display:block;width:100%"><div style="position:absolute;left:50%;bottom:100%;width:.45vmin;height:70vh;background:#1d2229;opacity:{{cabOp}}"></div></div>
-<img src="../assets/foto/truk.webp" alt="" style="position:absolute;left:{{tx}}vw;bottom:9vh;width:62vmin;height:auto;z-index:5;filter:drop-shadow(0 1vmin .8vmin rgba(0,0,0,.45))">
+<div style="position:absolute;left:0;bottom:0;width:calc(var(--k)*300vw);height:100%;transform:translateX({{wx}}vw);will-change:transform">
+<div style="position:absolute;left:calc(var(--k)*-8vw);top:0;bottom:0;width:calc(var(--k)*86vw);background:url(../assets/foto/gudang.jpg) 50% 100%/cover;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)"></div>
+<div style="position:absolute;left:calc(var(--k)*62vw);top:0;bottom:0;width:calc(var(--k)*66vw);background:url(../assets/foto/tol.jpg) 60% 100%/cover;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)"></div>
+<div style="position:absolute;left:calc(var(--k)*222vw);top:0;bottom:0;width:calc(var(--k)*80vw);background:url(../assets/foto/laut.jpg) 80% 100%/cover;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 0%,#000 100%,transparent);mask-image:linear-gradient(90deg,transparent,#000 0%,#000 100%,transparent)"></div>
+<div style="position:absolute;left:calc(var(--k)*138vw);top:0;bottom:0;width:calc(var(--k)*100vw);background:url(../assets/foto/laut.jpg) 30% 100%/cover;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 1%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 1%,#000 86%,transparent)"></div>
+<div style="position:absolute;left:calc(var(--k)*112vw);top:0;bottom:0;width:calc(var(--k)*52vw);background:url(../assets/foto/pelabuhan.jpg) 25% 100%/cover;z-index:2;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 76%,transparent)"></div>
+<img src="../assets/foto/kapal.webp" alt="" style="position:absolute;left:{{sx}}vw;bottom:calc(var(--vh,1vh)*13);width:118vmin;height:auto;z-index:3;-webkit-mask-image:linear-gradient(to top,transparent 9%,#000 15%);mask-image:linear-gradient(to top,transparent 9%,#000 15%)" class="bob">
+<div style="position:absolute;left:{{cxw}}vw;bottom:calc(var(--vh,1vh)*({{cyh}} + var(--jalan) - 9) + {{cym}}vmin);width:{{cw}}vmin;z-index:6;opacity:{{cop}}"><img src="../assets/foto/kontainer.webp" alt="" style="display:block;width:100%"><div style="position:absolute;left:50%;bottom:100%;width:.45vmin;height:calc(var(--vh,1vh)*70);background:#1d2229;opacity:{{cabOp}}"></div></div>
+<img src="../assets/foto/truk.webp" alt="" style="position:absolute;left:{{tx}}vw;bottom:calc(var(--vh,1vh)*var(--jalan));width:62vmin;height:auto;z-index:5;filter:drop-shadow(0 1vmin .8vmin rgba(0,0,0,.45))">
 </div>
 <div class="fl" style="position:absolute;inset:0;background:url(../assets/foto/logistik.jpg) 72% 50%/cover;opacity:{{tiba}};z-index:8"></div>
 <div style="position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(rgba(0,0,0,.5),transparent);z-index:9"></div>
@@ -53,7 +55,7 @@ body{margin:0}
 <div class="wrap row" style="position:absolute;left:0;right:0;top:0;padding-top:16px;z-index:20;color:#fff"><b style="font-family:'Archivo Black';font-size:22px;text-shadow:0 2px 10px rgba(0,0,0,.3)">SAMUDRA<span style="color:#ff7a2f">KARGO</span></b>
 <div class="hm" style="display:flex;gap:6px;background:rgba(11,29,51,.55);backdrop-filter:blur(8px);padding:6px;border-radius:999px;font-size:13px"><sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><span style="padding:8px 14px;border-radius:999px;background:{{s.bg}};transition:background .3s">{{s.t}}</span></sc-for></div>
 <a href="https://wa.me/6289683046641" style="background:#ff7a2f;color:#0b1d33;font-weight:700;padding:12px 20px;border-radius:999px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Cek tarif</a></div>
-<div style="position:absolute;left:clamp(16px,5vw,64px);top:clamp(88px,15vh,140px);width:min(500px,calc(100vw - 32px));z-index:20;display:grid">
+<div style="position:absolute;left:clamp(16px,5vw,64px);top:clamp(88px,calc(var(--vh,1vh)*15),140px);width:min(500px,calc(100vw - 32px));z-index:20;display:grid">
 <div style="grid-area:1/1;align-self:start;opacity:{{c1}};transform:translateY({{t1}}px);background:rgba(11,29,51,.6);backdrop-filter:blur(10px);padding:clamp(18px,3vw,28px);border-radius:20px;color:#fff"><span style="color:#ff7a2f;font-weight:700;font-size:13px;letter-spacing:2px">01 · DARI GUDANG ANDA</span><h1 style="margin:10px 0;font-family:'Archivo Black';font-size:clamp(30px,5vw,54px);line-height:1.02;font-weight:400">Kirim satu kontainer atau satu palet, kami yang urus.</h1><p style="margin:0;line-height:1.6;opacity:.85">Barang dijemput, ditimbang, dan disegel langsung di gudang Anda.</p></div>
 <div style="grid-area:1/1;align-self:start;opacity:{{c2}};transform:translateY({{t2}}px);background:rgba(11,29,51,.6);backdrop-filter:blur(10px);padding:clamp(18px,3vw,28px);border-radius:20px;color:#fff"><span style="color:#ff7a2f;font-weight:700;font-size:13px;letter-spacing:2px">02 · JALUR DARAT</span><h2 style="margin:10px 0;font-family:'Archivo Black';font-size:clamp(28px,4.4vw,46px);line-height:1.05;font-weight:400">Truk ber-GPS, posisi terpantau 24 jam.</h2><p style="margin:0;line-height:1.6;opacity:.85">Link pelacakan dikirim ke WhatsApp begitu truk berangkat.</p></div>
 <div style="grid-area:1/1;align-self:start;opacity:{{c3}};transform:translateY({{t3}}px);background:rgba(11,29,51,.6);backdrop-filter:blur(10px);padding:clamp(18px,3vw,28px);border-radius:20px;color:#fff"><span style="color:#ff7a2f;font-weight:700;font-size:13px;letter-spacing:2px">03 · PELABUHAN</span><h2 style="margin:10px 0;font-family:'Archivo Black';font-size:clamp(28px,4.4vw,46px);line-height:1.05;font-weight:400">Bongkar muat dan bea cukai beres.</h2><p style="margin:0;line-height:1.6;opacity:.85">Dokumen ekspor-impor disiapkan tim kami di Tanjung Priok.</p></div>
@@ -79,7 +81,7 @@ class Component extends DCLogic {
     const mix = (a, b, t) => { const x = hx(a), y = hx(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
     const fade = (a, b) => { const q = (b - a) * 0.25; return r(Math.min(seg(a, a + q), 1 - seg(b - q, b))); };
     const ty = (o) => r((1 - o) * 24);
-    const wx = -p * 200;
+    const k = matchMedia('(max-aspect-ratio:4/5)').matches ? 1.9 : 1, geser = p * 200 * (k - 1), wx = -p * 200 * k;
     const t1 = seg(0, 0.38);
     const tx = 5 + t1 * 97;
     const up = seg(0.38, 0.45), mv = seg(0.45, 0.5), dn = seg(0.5, 0.56), sail = seg(0.56, 1);
@@ -92,7 +94,16 @@ class Component extends DCLogic {
     const c1 = r(1 - seg(0.16, 0.22)), c2 = fade(0.2, 0.42), c3 = fade(0.4, 0.62), c4 = fade(0.6, 0.84), c5 = r(seg(0.84, 0.9));
     const cur = p < 0.22 ? 0 : p < 0.42 ? 1 : p < 0.62 ? 2 : 3;
     const steps = ['Gudang', 'Darat', 'Pelabuhan', 'Laut'].map((t, i) => ({ t, bg: i === cur ? '#ff7a2f' : 'transparent' }));
-    const V = { wx: r(wx), tx: r(tx), cxw: r(cxw), cyh: r(cyh), cym: r(cym), cw: r(cw), cop: r(1 - seg(0.54, 0.57)), cabOp: (p > 0.37 && p < 0.57) ? 1 : 0, sx: r(sx), tiba: r(seg(0.82, 0.9)), c1, c2, c3, c4, c5, t1: ty(c1), t2: ty(c2), t3: ty(c3), t4: ty(c4), t5: ty(c5), steps };
+    let kapal = sx, truk = tx, pudar = 1 - seg(0.54, 0.57), kabel = p > 0.37 && p < 0.57;
+    if (k > 1) { // HP: truk berhenti di jalan, kapal baru muncul di laut, kontainer turun di kapal
+      const L = (x) => k * (x - 200 * p) + 200 * p, layar = (x) => x + 200 * p;
+      kapal = Math.max(sx, L(160));
+      truk = p < 0.38 ? tx : 102 - (k - 1) * 200 * (p - 0.38);
+      const mv2 = seg(0.45, 0.6), dn2 = seg(0.6, 0.66);
+      if (p >= 0.38) { cw = 62 * 0.752 - mv2 * 26; cxw = layar(26 + mv2 * 39); cyh = 9 + up * 34 - dn2 * 22; }
+      pudar = 1 - seg(0.65, 0.68); kabel = p > 0.37 && p < 0.67;
+    }
+    const V = { wx: r(wx), tx: r(truk + geser), cxw: r(cxw + geser), cyh: r(cyh), cym: r(cym), cw: r(cw), cop: r(pudar), cabOp: kabel ? 1 : 0, sx: r(kapal + geser), tiba: r(seg(0.82, 0.9)), c1, c2, c3, c4, c5, t1: ty(c1), t2: ty(c2), t3: ty(c3), t4: ty(c4), t5: ty(c5), steps };
     return Object.assign({
       pct: r(p * 100), hint: p < 0.03 ? 1 : 0,
       onS: (e) => { const t = e.currentTarget; this._v = cl(t.scrollTop / (t.clientHeight * (N - 1))); if (!this._raf) { this._raf = requestAnimationFrame(() => { this._raf = 0; this.setState({ p: this._v }); }); } }
