@@ -29,7 +29,7 @@ window.KAPSIO = {
   },
 
   // Promo berakhir (hitung mundur di website). Setelah lewat, harga otomatis kembali normal.
-  promoSampai: "2026-12-31T23:59:59+07:00",
+  promoSampai: "2027-01-31T23:59:59+07:00",
 
   // Rekening / QRIS resmi (tampil di bagian Pembayaran HANYA jika noRekening dan atasNama terisi).
   // qrisGambar: alamat gambar QRIS, contoh "assets/qris.png" (taruh file QRIS di folder assets).
@@ -39,5 +39,5 @@ window.KAPSIO = {
   instagram: "",
 
   // Teks banner promo. Kosongkan ("") untuk menyembunyikan banner.
-  promo: "Promo akhir tahun 2026: website mulai Rp299 ribu, kelola sosmed dan iklan mulai Rp999 ribu. Sampai 31 Desember!"
+  promo: "Promo akhir tahun 2026: website mulai Rp299 ribu, kelola sosmed dan iklan mulai Rp999 ribu. Sampai 31 Januari 2027!"
 };
