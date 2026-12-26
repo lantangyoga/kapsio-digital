@@ -27,6 +27,7 @@ body{margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @keyframes bob{0%,100%{transform:translate(-50%,-50%) rotate(-1deg)}50%{transform:translate(-50%,-56%) rotate(1deg)}}.bob{animation:bob 4s ease-in-out infinite}
 @media (max-aspect-ratio:4/5){:root{--jejak:15}}
+
 </style>
 </helmet>
 <div onScroll="{{onS}}" style="height:calc(var(--vh,1vh)*100);overflow-y:auto;overflow-x:hidden;background:#0b2e27;color:#fff;font-family:'Source Sans 3',sans-serif">
@@ -62,7 +63,7 @@ class Component extends DCLogic {
     const mix = (a, b, t) => { const x = hx(a), y = hx(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
     const fade = (a, b) => { const q = (b - a) * 0.25; return r(Math.min(seg(a, a + q), 1 - seg(b - q, b))); };
     const ty = (o) => r((1 - o) * 24);
-    const V = { ls: r(4 - p * 9), stars: r(seg(0.5, 0.72)), mk: r(seg(0.8, 0.9)), l1: r(-p * 60), l2: r(-p * 120), l3: r(-p * 200), cop: r(1 - seg(0.78, 0.88)), pop: r(1 - seg(0.8, 0.88)), px: r(p < 0.78 ? 56 + p * 12 : 65 + seg(0.78, 0.9) * 40), rot: r(-9 + seg(0, 0.25) * 9 + seg(0.6, 0.8) * 7), trg: r(1 - seg(0.5, 0.72) * 0.35) };
+    const V = { ls: r(4 - p * 9), stars: r(seg(0.5, 0.72)), mk: r(seg(0.8, 0.9)), l1: r(-p * 60), l2: r(-p * 120), l3: r(-p * 200), cop: r(1 - seg(0.78, 0.88)), pop: r(1 - seg(0.8, 0.88)), px: r(matchMedia('(max-aspect-ratio:4/5)').matches ? (p < 0.78 ? 48 + p * 5 : 52 + seg(0.78, 0.9) * 53) : p < 0.78 ? 56 + p * 12 : 65 + seg(0.78, 0.9) * 40), rot: r(-9 + seg(0, 0.25) * 9 + seg(0.6, 0.8) * 7), trg: r(1 - seg(0.5, 0.72) * 0.35) };
     const c1 = r(1 - seg(0.21000000000000002, 0.26));
     const c2 = fade(0.24, 0.52);
     const c3 = fade(0.5, 0.78);

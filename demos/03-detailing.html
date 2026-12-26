@@ -30,6 +30,7 @@ body{margin:0}
 .rain{position:absolute;top:0;width:2px;height:calc(var(--vh,1vh)*14);background:linear-gradient(transparent,#8fd8ff);animation:rain .7s linear infinite}
 @keyframes tw{0%,100%{transform:scale(.6) rotate(0)}50%{transform:scale(1.2) rotate(45deg)}}
 .tw{animation:tw 1.6s ease-in-out infinite}
+@media (max-aspect-ratio:3/4){.fl{height:min(63%,94vw)!important;background-position-x:95%!important}.tutup{height:calc((100% - min(63%,94vw))*1.25 + 2px)!important}}
 </style>
 </helmet>
 <div onScroll="{{onS}}" style="height:calc(var(--vh,1vh)*100);overflow-y:auto;overflow-x:hidden;background:#0d1014;color:#fff;font-family:Inter,sans-serif">

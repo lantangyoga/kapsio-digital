@@ -32,6 +32,7 @@ body{margin:0}
 .f{position:absolute;inset:0;backface-visibility:hidden}
 .f1{transform:translateZ(calc(var(--s) / 2))}.f2{transform:rotateY(90deg) translateZ(calc(var(--s) / 2))}.f3{transform:rotateY(180deg) translateZ(calc(var(--s) / 2))}.f4{transform:rotateY(-90deg) translateZ(calc(var(--s) / 2))}.f5{transform:rotateX(90deg) translateZ(calc(var(--s) / 2))}.f6{transform:rotateX(-90deg) translateZ(calc(var(--s) / 2))}
 .sw{transition:transform .2s;cursor:pointer}.sw:hover{transform:scale(1.12)}
+@media (max-width:700px){.cube{--s:min(300px,50vw)}.stage{min-height:min(380px,92vw)!important}}
 </style>
 </helmet>
 <div style="background:#f4efe7;color:#3a2618;font-family:'Hanken Grotesk',sans-serif;overflow-x:hidden">

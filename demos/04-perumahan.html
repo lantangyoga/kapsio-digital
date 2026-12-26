@@ -27,13 +27,14 @@ body{margin:0}
 @media (max-aspect-ratio:3/4){.fl{top:auto!important;height:63%!important}.tutup{display:block!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+@media (max-aspect-ratio:3/4){.fl{height:min(63%,84vw)!important;background-position-x:99%!important}.tutup{height:calc((100% - min(63%,84vw))*1.25 + 2px)!important}.zm{transform-origin:78% 70%!important}.tutup{background:linear-gradient(#5f8fc4 80%,rgba(95,143,196,0))!important}}
 </style>
 </helmet>
 <div onScroll="{{onS}}" style="height:calc(var(--vh,1vh)*100);overflow-y:auto;overflow-x:hidden;background:#f4f1ea;color:#1d2b20;font-family:Inter,sans-serif">
 <div style="height:calc(var(--vh,1vh)*600);position:relative"><div style="position:sticky;top:0;height:calc(var(--vh,1vh)*100);overflow:hidden">
 <div style="position:absolute;left:0;top:0;height:4px;width:{{pct}}%;background:#2f5d3a;z-index:30"></div>
 <div style="position:absolute;left:50%;bottom:calc(var(--vh,1vh)*3);z-index:30;opacity:{{hint}};transition:opacity .4s;animation:bounce 1.6s infinite;font-size:13px;letter-spacing:2px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:4px;text-shadow:0 1px 8px rgba(0,0,0,.35)"><span>Scroll ke bawah</span><span aria-hidden="true">↓</span></div>
-<div style="position:absolute;inset:0;transform:scale({{zoom}});transform-origin:70% 60%">
+<div class="zm" style="position:absolute;inset:0;transform:scale({{zoom}});transform-origin:70% 60%">
 <div class="fl" style="position:absolute;inset:0;background:url(../assets/foto/lahan.jpg) 76% 50%/cover;"></div>
 <div class="fl" style="position:absolute;inset:0;background:url(../assets/foto/rumah-bangun.jpg) 76% 50%/cover;-webkit-mask-image:linear-gradient(to top,#000 {{bgn}}%,transparent calc({{bgn}}% + 9%));mask-image:linear-gradient(to top,#000 {{bgn}}%,transparent calc({{bgn}}% + 9%));"></div>
 <div class="fl" style="position:absolute;inset:0;background:url(../assets/foto/rumah-siang.jpg) 76% 50%/cover;-webkit-mask-image:linear-gradient(to top,#000 {{jadi}}%,transparent calc({{jadi}}% + 9%));mask-image:linear-gradient(to top,#000 {{jadi}}%,transparent calc({{jadi}}% + 9%));"></div>
