@@ -2,7 +2,7 @@
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var D=document,S=D.getElementById('cerita');if(!S)return;
   var $=function(q){return S.querySelector(q)},$$=function(q){return [].slice.call(S.querySelectorAll(q))};
-  var pita=D.querySelector('.pita>div'),lk=D.querySelector('.lk'),cap=$$('.tiga>div:not(.rel)'),rel=$$('.rel i'),kotak=$('.kotak'),pang=$('.panggung');
+  var pita=D.querySelector('.pita>div'),lk=D.querySelector('.lk'),ai=D.querySelector('.ai ul'),cap=$$('.tiga>div:not(.rel)'),rel=$$('.rel i'),kotak=$('.kotak'),pang=$('.panggung');
   var telp=$('.telp'),reel=$('.reel'),sel=$$('.sel'),hitam=$('.hitam'),kam=$('.kamera'),jam=$('.kamera b'),klip=$$('.reel img'),kopi=$$('.situs img'),potong=$('.potong'),jarum=$('.jarum'),thp=$$('.tahap i'),tahap=$('.tahap'),situs=$('.situs'),kertas=$('.kertas'),garis=$$('.kertas p'),t1=$('.t1'),t2=$('.t2'),iklan=$('.iklan'),em=$('.iklan em'),psn=$$('.pesan'),lap=$('.laptop'),gl=$('.laptop span');
   var hidup=true,p=0,x=0,jadwal=0;
   var A=.52,B=.78,L=B-A; // batas langkah: konten, iklan, website
@@ -24,7 +24,7 @@
     klip[2].style.transform=p<.285?'scale('+camp(1.24,1.34,j(.17,.285))+')':'';
     reel.style.left=77*f+'px';reel.style.top=237*f+'px';reel.style.width=camp(230,76,f)+'px';reel.style.height=camp(409,117,f)+'px';
     hitam.style.opacity=1-s(.45,.47);
-    set(kam,'',1-s(.275,.295));var dt=Math.floor(j(.18,.285)*8);if(jam.dataset.d!=dt){jam.dataset.d=dt;jam.textContent='REC 00:0'+dt}
+    set(kam,'',1-s(.275,.295));var dt=Math.floor(j(.18,.285)*8);jam.dataset.d='00:0'+dt
     set(potong,'translateY('+(1-e1)*120+'px)',e1);jarum.style.transform='translateX('+ed*417+'px)';
     var ts=p<.15?0:p<.3?1:p<.445?2:3;thp.forEach(function(e,i){e.classList.toggle('on',i===ts)});set(tahap,'',1-s(A-.01,A+.02));
     sel.forEach(function(e,i){var t=s(.465+i*.003,.485+i*.003);set(e,'scale('+(.7+.3*t)+')',t)});
@@ -53,7 +53,7 @@
     if(Math.abs(t-p)>.0004){p+=(t-p)*.16;lagi=true}else p=t;
     gambar();
     if(pita){if(Math.abs(y-x)>.4){x+=(y-x)*.16;lagi=true}else x=y;var sisa=pita.scrollWidth-innerWidth;pita.style.transform='translateX('+-Math.min(sisa,40+x*.85)+'px)'}
-    if(lk){var q=lk.getBoundingClientRect(),v=Math.max(0,Math.min(1,(innerHeight*.72-q.top)/q.height));lk.style.setProperty('--g',v);[].forEach.call(lk.children,function(l,i){l.classList.toggle('on',v>i/lk.children.length*.86+.03)})}
+    [lk,ai].forEach(function(u){if(!u)return;var q=u.getBoundingClientRect(),v=Math.max(0,Math.min(1,(innerHeight*.72-q.top)/q.height));u.style.setProperty('--g',v);[].forEach.call(u.children,function(l,i){l.classList.toggle('on',v>i/u.children.length*.86+.03)})});
     if(lagi)minta();
   }
   function minta(){if(!jadwal)jadwal=requestAnimationFrame(langkah)}
