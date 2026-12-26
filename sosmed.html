@@ -56,6 +56,7 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(10,22,48,.92);backdr
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.07);padding:4px;border-radius:99px}
 .tabs a{padding:.5em 1em;border-radius:99px;font-size:.92rem;font-weight:600;color:#cbd5f5;white-space:nowrap;text-decoration:none}
 .tabs a:hover{color:#fff}.tabs a.on{background:#fff;color:var(--navy)}
+@media(max-width:430px){.tabs a{font-size:.78rem!important;padding:.55em .3em!important;letter-spacing:-.01em}}
 @media(max-width:900px){.nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:8px}.tabs{order:3;width:100%;overflow-x:auto;scrollbar-width:none;border-radius:14px}.tabs::-webkit-scrollbar{display:none}.tabs a{font-size:.85rem;padding:.5em .7em;flex:1;text-align:center}.tabs .d{display:none}}
 section[id]{scroll-margin-top:80px}
 
@@ -582,7 +583,7 @@ $("#px").onclick=function(){panel.classList.remove("on")};
 teaser.onclick=openChat;
 var shown=false;
 try{shown=sessionStorage.getItem("kt")==="1"}catch(e){}
-if(!shown){setTimeout(function(){if(!panel.classList.contains("on")){teaser.classList.add("on");try{sessionStorage.setItem("kt","1")}catch(e){}}},4500)}
+if(!shown){setTimeout(function(){if(!panel.classList.contains("on")){teaser.classList.add("on");try{sessionStorage.setItem("kt","1")}catch(e){}if(innerWidth<700)setTimeout(function(){teaser.classList.remove("on")},6000)}},4500)}
 
 /* formulir -> Supabase -> WhatsApp */
 var form=$("#lead"),msg=$("#fmsg");
